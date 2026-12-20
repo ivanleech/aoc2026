@@ -1,4 +1,4 @@
-'''
+"""
 01
 13
 25
@@ -23,10 +23,14 @@ steps: covers
 3:9-11
 4:12-15
 5:16-20
-'''
+"""
+
+from collections import deque
+
+
 class PasswordSolver:
     def __init__(self):
-        self.input = self._process_input('input.txt')
+        self.input = self._process_input("input.txt")
 
     def _process_input(self, file):
         with open(file, "r") as f:
@@ -37,19 +41,14 @@ class PasswordSolver:
 
     def run(self):
         seed, start, length = self.input
-        l = [c for c in seed]
-        N = start + length
-        
-        step = 0
-        
-        for step in range(14142136):
-            # print(f'{step=}, {l}')
-            print(f'{step=}, {len(l)=}')
-            slice = l[step: step*2+1].copy()
-            l.extend(slice[::-1])
-        print(f'{step=}, {len(l)=}', ''.join(l))
-        return ''.join(l[start-1: start+length-1])
+        l = deque([c for c in seed])
+        step=1
+        for _ in range(100000):
+            x, l = l[:step], l[step:]
+            l += x[::-1]
 
+        
+        return "".join(l[start - 1 : start + length - 1])
 
 
 password_solver = PasswordSolver()
