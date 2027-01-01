@@ -153,7 +153,7 @@ class Shovel:
 
     def run(self):
         self._form_similar_dict()
-        coord = self.get_coord("BT")
+        coord = self.get_coord("X")
         logger.info("--end--")
         logger.info("result: %s", coord)
         # for k, v in self.loc.items():
